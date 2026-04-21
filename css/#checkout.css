@@ -1,0 +1,71 @@
+/* Checkout Styling */
+.checkout-container {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.checkout-main {
+    padding: 30px 0;
+}
+
+.card {
+    border: none;
+    border-radius: 8px;
+}
+
+.card-header {
+    border-bottom: 2px solid #dee2e6;
+    border-radius: 8px 8px 0 0;
+}
+
+.price-breakdown {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-check {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.form-check:hover {
+    background-color: #f8f9fa;
+}
+
+.form-check-input:checked ~ .form-check-label {
+    color: #007bff;
+    font-weight: bold;
+}
+
+#card-element {
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+@media (max-width: 768px) {
+    .checkout-main .row {
+        flex-direction: column-reverse;
+    }
+}

@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Cookie&family=Poppins:wght@600&display=swap');
+
+:root {
+    --bg-text-shadow: 0 2px 4px rgb(13 0 77 / 8%), 0 3px 6px rgb(13 0 77 / 8%), 0 8px 16px rgb(13 0 77 / 8%);
+    --bg-box-shadow: 0px 0px 20px 6px rgb(0 0 0 / 34%);
+    --nav-height: 50px;
+    --sidenav-width: 18%;
+    --sidenav-bg: #0e1b3d;
+    --accent: #141dd4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden; /* kept — outer shell should not scroll; iframes scroll internally */
+}
+
+/* ─── Upper Nav ─────────────────────────────── */
+.uppernav {
+    height: var(--nav-height);
+    background-image: linear-gradient(90deg, #70b7e6bc, #0000ffaa);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 40px;
+    position: relative;
+    z-index: 100;
+}
+
+/* ─── Logo ──────────────────────────────────── */
+.logo {
+    height: 90%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/*
+ * FIX: was using global img { height: 23px } which shrank the logo.
+ * Logo image now has its own class used in admin.php (harunaspacelogo).
+ * Side nav icons use .nav-icon class.
+ */
+.logo .harunaspacelogo {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo p {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+    color: rgb(8, 17, 44);
+    text-shadow: var(--bg-text-shadow);
+}
+
+/* ─── Logout Button ─────────────────────────── */
+.logout button {
+    height: 30px;
+    width: 100px;
+    background-color: rgba(228, 24, 24, 0.789);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.logout button:hover {
+    background-color: rgba(180, 10, 10, 0.9);
+}
+
+/* ─── Side Nav ──────────────────────────────── */
+.sidenav {
+    position: absolute;
+    top: var(--nav-height);        /* FIX: start below the top nav, not behind it */
+    left: 0;
+    background-color: var(--sidenav-bg);
+    width: var(--sidenav-width);
+    height: calc(100vh - var(--nav-height));
+    color: #ffffff;
+    overflow-y: auto;              /* FIX: scroll if menu items overflow */
+    overflow-x: hidden;
+    z-index: 50;
+}
+
+/* FIX: custom scrollbar so it matches the dark sidenav */
+.sidenav::-webkit-scrollbar { width: 4px; }
+.sidenav::-webkit-scrollbar-track { background: var(--sidenav-bg); }
+.sidenav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+.sidenav::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+ul {
+    list-style: none;
+    padding-top: 10px;
+}
+
+ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0px 16px;
+    height: 50px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: background-color 0.2s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+ul li:hover {
+    background-color: rgba(20, 29, 212, 0.6);
+}
+
+ul li.active {
+    background-color: rgba(20, 29, 212, 0.6);
+    border-left: 3px solid #70b7e6;  /* subtle active indicator */
+}
+
+/* FIX: nav icon class instead of global img rule */
+.nav-icon {
+    height: 22px;
+    width: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1); /* makes icons white on dark bg */
+}
+
+/* ─── Main Screen ───────────────────────────── */
+.mainscreen {
+    margin-left: var(--sidenav-width);
+    height: calc(100vh - var(--nav-height));
+    margin-top: var(--nav-height);  /* FIX: push down below top nav */
+    overflow: hidden;
+}
+
+/* ─── Frames ────────────────────────────────── */
+.frames {
+    height: 100%;
+    width: 100%;
+    display: none;
+    border: none;
+}
+
+.frames.active {
+    display: block;
+}
+
+/* ─── Mobile View ───────────────────────────── */
+/*
+ * FIX: was an empty white screen with no explanation.
+ * Now shows a clear message telling the user to use a larger screen.
+ */
+#mobileview {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #0e1b3d, #141dd4);
+    position: absolute;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    color: white;
+}
+
+#mobileview .mobile-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+#mobileview h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+#mobileview p {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+@media (max-width: 40rem) {
+    #mobileview {
+        display: flex;
+    }
+}
